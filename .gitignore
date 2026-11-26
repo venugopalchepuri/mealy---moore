@@ -1,0 +1,27 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node & Frontend dependencies
+frontend/node_modules/
+node_modules/
+frontend/tsconfig.tsbuildinfo
+
+# OS & Editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.log
