@@ -29,15 +29,22 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Register API routers under /api prefix
+# Register API routers under /api prefix and root for flexible serverless path routing
 app.include_router(machines.router, prefix="/api")
 app.include_router(conversion.router, prefix="/api")
 app.include_router(simulation.router, prefix="/api")
 app.include_router(verification.router, prefix="/api")
 app.include_router(examples.router, prefix="/api")
 
+app.include_router(machines.router)
+app.include_router(conversion.router)
+app.include_router(simulation.router)
+app.include_router(verification.router)
+app.include_router(examples.router)
+
 
 @app.get("/api/health", tags=["Health"])
+@app.get("/health", tags=["Health"])
 def health_check():
     return {
         "status": "healthy",
@@ -47,6 +54,7 @@ def health_check():
 
 
 @app.get("/api/info", tags=["Root"])
+@app.get("/info", tags=["Root"])
 def root_info():
     return {
         "name": "StateShift Backend",
