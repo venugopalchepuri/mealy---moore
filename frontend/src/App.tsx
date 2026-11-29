@@ -528,6 +528,7 @@ export const App: React.FC = () => {
       }
 
       setConversionResult(res);
+      setResultTab('comparison');
 
       // Trigger high-tech neon confetti celebration
       try {
@@ -826,6 +827,7 @@ export const App: React.FC = () => {
                   setDirection('MEALY_TO_MOORE');
                   setConversionResult(null);
                   setValidationErrors([]);
+                  setResultTab('comparison');
                 }
               }}
               className={`px-3.5 py-1.5 rounded-lg font-bold transition-all flex items-center gap-2 ${
@@ -844,6 +846,7 @@ export const App: React.FC = () => {
                   setDirection('MOORE_TO_MEALY');
                   setConversionResult(null);
                   setValidationErrors([]);
+                  setResultTab('comparison');
                 }
               }}
               className={`px-3.5 py-1.5 rounded-lg font-bold transition-all flex items-center gap-2 ${
